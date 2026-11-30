@@ -2,7 +2,7 @@
 // Shadow DOM 隔離翻譯懸浮視窗，避免頁面 CSS 污染
 
 // 防止 executeScript 重複注入時初始化兩次；版本變更時允許重新初始化。
-var SELECTION_TRANSLATE_SCRIPT_VERSION = '1.17.2-pagekit';
+var SELECTION_TRANSLATE_SCRIPT_VERSION = '1.17.3-pagekit';
 if (window.__selectionTranslateLoaded === SELECTION_TRANSLATE_SCRIPT_VERSION) {
   // 已有 listener，不重複初始化
 } else {
@@ -783,7 +783,7 @@ window.__selectionTranslateLoaded = SELECTION_TRANSLATE_SCRIPT_VERSION;
     action.className = 'selection-action';
     action.style.cssText = `top:${pos.top}px;left:${pos.left}px;`;
     action.innerHTML = `
-      <button class="selection-trigger btn btn-primary btn-circle" type="button" title="頁匣 PageKit" aria-label="開啟文字工具" aria-expanded="false" aria-controls="pagekit-selection-menu">
+      <button class="selection-trigger btn btn-circle" type="button" title="頁匣 PageKit" aria-label="開啟文字工具" aria-expanded="false" aria-controls="pagekit-selection-menu">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
           <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>

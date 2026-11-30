@@ -1,5 +1,13 @@
 # 頁匣 PageKit UI 設定與盤點
 
+## 1.17.3 選字浮動按鈕全狀態中性色（2026-11-30；使用者指定）
+
+- 使用者要求改掉選字浮動書本按鈕的黃底，並再次明確指定「滑鼠移入或啟用時不用顯示暖黃」。一般、hover、按住、展開與鍵盤聚焦均只使用既有中性色；本項覆蓋舊選字按鈕採品牌 primary 的規格，不更換其他元件或整體品牌。
+- 沿用既定 daisyUI 5.8.1 MIT 與本機 Shadow DOM；移除該按鈕 btn-primary，以 base-100／base-200 搭配 base-content 表示一般／互動狀態，focus-visible 用 base-content 中性外框。保留32px圓形、書本SVG、位置、選字與翻譯流程；不更改擴充功能Logo、全域暖黃或其他按鈕。
+- 已對照 Obsidian：靈感庫只有與本次無關的PageKit示範影片紀錄，沒有此色彩新定案；專案入口沿用PageKit現有規範，Skills庫可用chrome-extension-dev／test-chrome／update-app。外部核對既定框架官方按鈕分類：https://github.com/saadeghi/daisyui/blob/master/packages/docs/src/routes/%28routes%29/components/button/%2Bpage.md?plain=1 。只沿用既定框架，依使用者精確指示局部修正，不另提新風格。
+- 保留既有120ms互動過渡及prefers-reduced-motion，不新增動畫或延遲。驗收深淺色的一般／hover／active／展開／focus-visible、圖示對比、焦點可見、Enter／ArrowDown／Esc、翻譯請求及內容不受網頁樣式影響。
+- 驗證：204項單元、資源／語法／版本及差異檢查通過；35項隔離Chrome檢查通過，原closed Shadow DOM保留，外部網頁的黃色!important樣式不污染按鈕，深淺色所有狀態為中性，圖示對比至少4.5且焦點外框2px可見。翻譯以受控訊息回覆驗證一次請求與正確原文，沒有傳真實資料、寫OS剪貼簿或重載日常擴充功能；已目視淺色展開與深色聚焦預覽。
+
 ## 1.17.2 移除重複的頁首快捷鍵入口（2026-11-25；使用者確認）
 
 - 頁首「網頁：Alt＋S／設定快捷鍵」與設定管理功能重複，直接移除，不改成其他功能。保留匯入圖片、設定管理、複製圖片與下載 PNG，沿用 daisyUI、暖黃、原間距與響應式排列。
